@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SWANU 스와뉴</title>
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --bg-elev: #121928;
+    --bg-card: #151d2e;
+    --bg-card-hover: #1a2438;
+    --border: rgba(232, 198, 141, 0.16);
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --ink: #f5f2eb;
+    --ink-sub: #b7bdca;
+    --ink-dim: #7f889b;
+    --gold: #e8c68d;
+    --gold-soft: rgba(232, 198, 141, 0.14);
+    --accent: #7da2e8;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --serif: 'Hahmlet', Georgia, serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(10, 15, 26, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .logo span { color: var(--gold); }
+  nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink-sub);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 40px;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn.active {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  /* Layout */
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  section.view { display: none; animation: fadeUp 0.28s ease; }
+  section.view.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    margin-top: 20px;
+    border-radius: 24px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 70% at 75% 20%, rgba(125, 162, 232, 0.24), transparent 60%),
+      radial-gradient(ellipse 65% 60% at 20% 90%, rgba(232, 198, 141, 0.16), transparent 60%),
+      linear-gradient(155deg, #162136 0%, #0d1422 55%, #090d16 100%);
+    border: 1px solid var(--border);
+    padding: 52px 28px 40px;
+  }
+  @media (min-width: 720px) {
+    .hero { padding: 76px 56px 56px; }
+  }
+  .hero-brand {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 6vw, 48px);
+    line-height: 1.24;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .hero p.lead {
+    color: var(--ink-sub);
+    max-width: 540px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--gold); color: #14171f; }
+  .btn-primary:hover { background: #f2d5a2; }
+  .btn-ghost { background: rgba(255,255,255,0.04); color: var(--ink); border-color: rgba(255,255,255,0.18); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.09); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 24px;
+  }
+  .stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .stat span {
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    display: block;
+    line-height: 1.4;
+  }
+
+  /* Audience shortcut cards on Home */
+  .section-head {
+    margin: 44px 0 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(21px, 4vw, 27px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .section-head p {
+    color: var(--ink-sub);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) {
+    .audience-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .audience-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .aud-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: var(--sans);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s ease, transform 0.18s ease, background 0.2s ease;
+    min-height: 148px;
+  }
+  .aud-card:hover {
+    border-color: var(--gold);
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+  .aud-card:active { transform: scale(0.985); }
+  .aud-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .aud-card h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .aud-card p {
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .aud-more {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    opacity: 0.85;
+    margin-top: 6px;
+  }
+
+  /* Filter tabs */
+  .tabs-wrap {
+    margin: 24px 0 18px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .chip {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-soft);
+    color: var(--ink-sub);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 16px;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .chip:hover { border-color: rgba(232,198,141,0.4); color: var(--ink); }
+  .chip.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #14171f;
+    font-weight: 600;
+  }
+
+  /* Context banner (changes for Library / School RAS / etc.) */
+  .context-banner {
+    background: linear-gradient(120deg, rgba(232,198,141,0.10), rgba(125,162,232,0.08));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  @media (min-width: 720px) {
+    .context-banner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+  }
+  .context-banner h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .context-banner p {
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    line-height: 1.55;
+  }
+  .context-note {
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    margin-top: 4px;
+  }
+
+  /* UNIFORM 16:9 Program Cards */
+  .program-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 640px) {
+    .program-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .program-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .p-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .p-card:hover {
+    border-color: var(--gold);
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+  .p-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .p-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,15,26,0.10) 0%, rgba(10,15,26,0.68) 100%);
+    pointer-events: none;
+  }
+  .p-thumb-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .p-thumb-title {
+    position: relative;
+    z-index: 1;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+  }
+  .p-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(10,15,26,0.58);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #f5f2eb;
+    backdrop-filter: blur(8px);
+  }
+  .p-body {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+  }
+  .p-meta {
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .p-card h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .p-desc {
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+  .p-foot {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .p-foot span.time {
+    font-weight: 400;
+    font-size: 12.5px;
+    color: var(--ink-dim);
+  }
+
+  /* Visual theme classes for uniform 16:9 art-directed thumbnails */
+  .t-original { background: radial-gradient(circle at 80% 25%, #3d5a8a, transparent 58%), linear-gradient(135deg, #1b2840, #0d1322); }
+  .t-library  { background: radial-gradient(circle at 20% 30%, #6e5840, transparent 58%), linear-gradient(135deg, #2d251d, #12151e); }
+  .t-human    { background: radial-gradient(circle at 75% 25%, #4f4673, transparent 58%), linear-gradient(135deg, #211d34, #101421); }
+  .t-sonetta  { background: radial-gradient(circle at 75% 25%, #2f5b63, transparent 58%), linear-gradient(135deg, #152b31, #0d1420); }
+  .t-youth    { background: radial-gradient(circle at 25% 25%, #6d4753, transparent 58%), linear-gradient(135deg, #2b1d24, #101421); }
+
+  /* Records / History */
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .h-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  @media (min-width: 640px) {
+    .h-row { grid-template-columns: 76px 1fr auto; }
+  }
+  .h-year {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .h-title { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .h-org { font-size: 13.5px; color: var(--ink-sub); margin-top: 2px; }
+  .h-kind {
+    font-size: 12px;
+    color: var(--ink-dim);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+    width: fit-content;
+    grid-column: 2;
+  }
+  @media (min-width: 640px) {
+    .h-kind { grid-column: auto; }
+  }
+
+  /* Booking Form */
+  .form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    padding: 24px 20px;
+  }
+  @media (min-width: 720px) {
+    .form-card { padding: 36px 36px; }
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (min-width: 640px) {
+    .form-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 13.5px; font-weight: 600; color: var(--ink-sub); }
+  input, select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  textarea { min-height: 104px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  .summary-box {
+    margin-top: 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    display: none;
+  }
+  .summary-box.show { display: block; }
+  .summary-box pre {
+    white-space: pre-wrap;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .step {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .step b { display: block; font-size: 12px; color: var(--gold); margin-bottom: 2px; }
+  .step span { font-size: 13px; font-weight: 500; }
+
+  /* Detail Sheet Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.78);
+    backdrop-filter: blur(8px);
+    z-index: 90;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  @media (min-width: 680px) {
+    .modal-backdrop { align-items: center; padding: 24px; }
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 580px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 22px 22px 0 0;
+    padding: 0 0 calc(24px + env(safe-area-inset-bottom));
+    animation: fadeUp 0.22s ease;
+  }
+  @media (min-width: 680px) {
+    .modal { border-radius: 22px; padding-bottom: 24px; }
+  }
+  .modal-body { padding: 22px 22px 4px; }
+  .modal h3 { font-family: var(--serif); font-size: 24px; margin: 6px 0 12px; }
+  .modal-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 16px 0 20px;
+  }
+  .fact {
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .fact small { display: block; font-size: 11.5px; color: var(--ink-dim); margin-bottom: 2px; }
+  .fact span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .modal-actions .btn { flex: 1; }
+
+  /* Footer */
+  footer {
+    max-width: 1120px;
+    margin: 56px auto 0;
+    padding: 24px 20px 0;
+    border-top: 1px solid var(--border-soft);
+    color: var(--ink-dim);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  footer a { color: var(--ink-sub); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#home" onclick="go('home');return false;">SWANU<span>.</span></a>
+    <nav aria-label="주 메뉴">
+      <button class="nav-btn active" data-nav="home" onclick="go('home')">홈</button>
+      <button class="nav-btn" data-nav="programs" onclick="go('programs')">프로그램</button>
+      <button class="nav-btn" data-nav="history" onclick="go('history')">무대 기록</button>
+      <button class="nav-btn" data-nav="booking" onclick="go('booking')">견적 문의</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-brand">SWAN + YOU · 창작문화예술그룹</div>
+      <h1>문학을 노래하고,<br>상상력을 무대에.</h1>
+      <p class="lead">스와뉴는 문학과 음악, 미술과 극을 바탕으로 작품을 창작하고 직접 공연합니다. 같은 작품도 기관과 관객의 목적에 맞춰 가장 알맞은 편성으로 제안합니다.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openPrograms('all')">프로그램 한눈에 보기</button>
+        <button class="btn btn-ghost" onclick="go('booking')">공연 견적 문의</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>1,500+</strong><span>인문학콘서트 공연 경험</span></div>
+        <div class="stat"><strong>7편</strong><span>창작뮤지컬 제작</span></div>
+        <div class="stat"><strong>4개 장르</strong><span>클래식·실용음악·뮤지컬·국악</span></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>어떤 기관·목적으로 찾으시나요?</h2>
+        <p>누르시면 해당 담당자께 맞는 프로그램만 중복 없이 바로 모아 보여드립니다.</p>
+      </div>
+    </div>
+
+    <div class="audience-grid">
+      <button class="aud-card" onclick="openPrograms('library')">
+        <span class="aud-tag">LIBRARY · LITERARY</span>
+        <h3>도서관·문학관</h3>
+        <p>독서의 달, 선정 도서 연계 북콘서트, 작가와의 만남, 음악 문학 낭독극, 문학축제</p>
+        <span class="aud-more">도서관 전용 보기 →</span>
+      </button>
+      <button class="aud-card" onclick="openPrograms('ras')">
+        <span class="aud-tag">SCHOOL · RAS</span>
+        <h3>학교·교육기관</h3>
+        <p>초·중·고 1/2교시 찾아가는 북콘서트, 진로·인성·환경·역사, 학교폭력 예방 뮤지컬</p>
+        <span class="aud-more">학교 RAS 보기 →</span>
+      </button>
+      <button class="aud-card" onclick="openPrograms('original')">
+        <span class="aud-tag">ORIGINALS</span>
+        <h3>창작 레퍼토리</h3>
+        <p>문화예술회관·공연장·문화재단 기획 및 초청을 위한 창작뮤지컬·한국문학 기획공연</p>
+        <span class="aud-more">창작 작품 보기 →</span>
+      </button>
+      <button class="aud-card" onclick="openPrograms('sonetta')">
+        <span class="aud-tag">SONETTA CLASSIC</span>
+        <h3>소네타 클래식</h3>
+        <p>트리오·앙상블·심포니 편성으로 만나는 클래식·영화음악·기업·축제 라이브 무대</p>
+        <span class="aud-more">클래식 보기 →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PROGRAMS (UNIFIED DATABASE + DEDICATED LIBRARY TAB) -->
+  <section id="view-programs" class="view">
+    <div class="section-head">
+      <div>
+        <h2>프로그램</h2>
+        <p>모든 프로그램은 동일한 규격으로 정리되어 있습니다. 카드를 누르면 상세 구성과 견적 문의를 바로 열 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="tabs-wrap" id="filter-tabs">
+      <button class="chip active" data-cat="all" onclick="setFilter('all')">전체</button>
+      <button class="chip" data-cat="library" onclick="setFilter('library')">도서관·문학관</button>
+      <button class="chip" data-cat="ras" onclick="setFilter('ras')">학교 RAS</button>
+      <button class="chip" data-cat="original" onclick="setFilter('original')">창작 레퍼토리</button>
+      <button class="chip" data-cat="human" onclick="setFilter('human')">인문예술</button>
+      <button class="chip" data-cat="sonetta" onclick="setFilter('sonetta')">소네타 클래식</button>
+    </div>
+
+    <div id="context-banner" class="context-banner"></div>
+    <div id="program-grid" class="program-grid"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="view">
+    <div class="section-head">
+      <div>
+        <h2>무대 기록</h2>
+        <p>주요 공연장·학교·기업·공공기관과 함께한 대표 기록입니다.</p>
+      </div>
+    </div>
+
+    <div class="history-list">
+      <div class="h-row">
+        <div class="h-year">1,500회+</div>
+        <div>
+          <div class="h-title">10년간 전국 학교·도서관·교육지원청 인문예술콘서트</div>
+          <div class="h-org">서울·경기(평택·용인·성남·안양과천 등) 및 전국 교육청·도서관·학교 · 음향·조명 올인원</div>
+        </div>
+        <span class="h-kind">누적 실적</span>
+      </div>
+      <div class="h-row">
+        <div class="h-year">대극장</div>
+        <div>
+          <div class="h-title">45인 창작 오케스트라 대극장 공연</div>
+          <div class="h-org">과천시민회관 대극장 · 작곡·편곡·지휘·제작 총괄</div>
+        </div>
+        <span class="h-kind">오케스트라</span>
+      </div>
+      <div class="h-row">
+        <div class="h-year">재단 협업</div>
+        <div>
+          <div class="h-title">윤동주 뮤직드라마 기획·제작 · 찾아가는 기형도문학관</div>
+          <div class="h-org">종로문화재단 협업 · 문학관 연계 공연 다수</div>
+        </div>
+        <span class="h-kind">문학관·재단</span>
+      </div>
+      <div class="h-row">
+        <div class="h-year">창작 7편</div>
+        <div>
+          <div class="h-title">창작뮤지컬 〈별하나愛〉 · 〈달의 바다〉 외 총 7편 창제작</div>
+          <div class="h-org">예주문화예술회관(별하나愛 대극장) · KT&amp;G 상상마당 대치아트홀 · 새라새극장 · 세실극장 · 종로아이들극장 · 대학로 나온씨어터</div>
+        </div>
+        <span class="h-kind">창작뮤지컬</span>
+      </div>
+      <div class="h-row">
+        <div class="h-year">주요 선정</div>
+        <div>
+          <div class="h-title">KT&amp;G 상상마당 「퍼포먼스 챌린지」 · 충주문화관광재단 「NEXT STAGE」</div>
+          <div class="h-org">제1회 무안 세계음악극 페스티벌 신진예술가 선정 · 2026 서울거리공연단 우수공연단(소네타 클래식)</div>
+        </div>
+        <span class="h-kind">공식 선정</span>
+      </div>
+      <div class="h-row">
+        <div class="h-year">축제 초청</div>
+        <div>
+          <div class="h-title">제1회 무안 세계음악극 페스티벌 · 진주 개천예술제</div>
+          <div class="h-org">전국 지자체·시 초청 축제 공연 다수 (승달문화예술회관·진주 일원 등)</div>
+        </div>
+        <span class="h-kind">축제·지자체</span>
+      </div>
+      <div class="h-row">
+        <div class="h-year">기업·기관</div>
+        <div>
+          <div class="h-title">기업·공공기관 맞춤형 초청 공연 다수</div>
+          <div class="h-org">소네타 클래식 · 실내악·트리오·앙상블·심포니 편성</div>
+        </div>
+        <span class="h-kind">기업·기관</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="view-booking" class="view">
+    <div class="section-head">
+      <div>
+        <h2>공연 맞춤 견적 문의</h2>
+        <p>기관 유형과 희망 프로그램을 선택하시면, 바로 이메일로 보낼 수 있는 요청서를 정리해 드립니다.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><b>STEP 1</b><span>간단 문의</span></div>
+      <div class="step"><b>STEP 2</b><span>편성·견적 제안</span></div>
+      <div class="step"><b>STEP 3</b><span>공연 진행</span></div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-org-type">기관 유형 *</label>
+          <select id="f-org-type">
+            <option value="도서관·문학관">도서관·문학관</option>
+            <option value="학교·교육기관 (RAS)">학교·교육기관 (RAS)</option>
+            <option value="공연장·문화재단">공연장·문화재단</option>
+            <option value="기업·축제·기관">기업·축제·기관</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-program">희망 프로그램</label>
+          <select id="f-program"></select>
+        </div>
+        <div class="field">
+          <label for="f-org">학교·기관명 *</label>
+          <input id="f-org" type="text" placeholder="예: 서대문구립도서관 / OO중학교">
+        </div>
+        <div class="field">
+          <label for="f-date">희망 일정</label>
+          <input id="f-date" type="text" placeholder="예: 2027년 5월 중 (협의 가능)">
+        </div>
+        <div class="field">
+          <label for="f-place">지역·공연 장소</label>
+          <input id="f-place" type="text" placeholder="예: 경기 광주시 / 시청각실">
+        </div>
+        <div class="field">
+          <label for="f-count">대상·예상 관객 수</label>
+          <input id="f-count" type="text" placeholder="예: 성인·가족 약 80명 / 중학생 150명">
+        </div>
+        <div class="field full">
+          <label for="f-note">기타 요청사항</label>
+          <textarea id="f-note" placeholder="선정 도서, 시간(초등 40분 / 중등 45분 / 고등 50분 / 60분), 음향·조명 필요 여부, 예산 범위 등을 편하게 적어 주세요."></textarea>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;" onclick="buildSummary()">견적 요청 내용 정리하기</button>
+
+      <div id="summary-box" class="summary-box">
+        <pre id="summary-text" style="user-select:text;-webkit-user-select:text;"></pre>
+        <div style="font-size:12.5px;color:var(--ink-dim);margin-bottom:12px;">위 내용을 길게 눌러 복사하신 뒤 <strong style="color:var(--gold);">swanu.music.s@gmail.com</strong>으로 보내시면 됩니다.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-ghost" style="flex:1;" href="prompt:SWANU 홈페이지 시안의 견적 문의 폼 항목을 수정하고 싶어요">이 폼 다듬기 요청</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>SWANU. 창작문화예술그룹 스와뉴</span>
+  <span>문의 · swanu.music.s@gmail.com</span>
+</footer>
+
+<!-- UNIFORM DETAIL MODAL -->
+<div id="modal-bg" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div id="modal-thumb" class="p-thumb" style="border-radius:0;"></div>
+    <div class="modal-body">
+      <div id="modal-meta" class="p-meta"></div>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" style="color:var(--ink-sub);font-size:14.5px;line-height:1.7;"></p>
+      <div class="modal-facts">
+        <div class="fact"><small>추천 대상</small><span id="modal-target"></span></div>
+        <div class="fact"><small>소요 시간</small><span id="modal-time"></span></div>
+        <div class="fact"><small>기본 편성</small><span id="modal-format"></span></div>
+        <div class="fact"><small>자료 상태</small><span id="modal-asset"></span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">닫기</button>
+        <button class="btn btn-primary" id="modal-book-btn">이 프로그램 문의하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROGRAMS = [
+  {
+    id: 'book-concert',
+    title: '북콘서트',
+    label: '도서관 · 학교 인기',
+    meta: '책 · 음악 · 참여',
+    target: '어린이·청소년·가족·성인',
+    time: '60분 (학교 초40·중45·고50분)',
+    format: '보컬·진행 + 건반·연주자 협의',
+    asset: '실제 공연 사진·안내자료 보유',
+    desc: '연령별 추천 도서와 창작 책노래·시노래, 퀴즈와 독서 활동을 결합한 대표 참여형 프로그램입니다. 도서관 독서의 달과 학교 독서행사에 가장 많이 찾습니다.',
+    cats: ['library', 'ras', 'human'],
+    theme: 't-library',
+    img: 'assets/ras-guide-3.webp',
+    photoLabel: '공식 안내 자료'
+  },
+  {
+    id: 'author-talk',
+    title: '작가와의 만남 (북토크 · 별도 옵션)',
+    label: '도서관 별도 옵션',
+    meta: '북토크 진행 · 라이브 음악',
+    target: '청소년 · 성인 · 일반 시민',
+    time: '60~120분',
+    format: '작가 + 진행(별도 선택) · 라이브 연주',
+    asset: '대표 썸네일 교체 예정',
+    desc: '작가와 독자의 깊이 있는 대화 사이사이에 작품의 정서를 담은 라이브 음악을 더해, 책의 여운을 오래 남기는 프리미엄 북토크입니다. 대담 진행(MC)은 필요 시 별도 옵션으로 선택하실 수 있습니다.',
+    cats: ['library', 'human'],
+    theme: 't-library',
+    photoLabel: '공통 그래픽 썸네일'
+  },
+  {
+    id: 'reading-play',
+    title: '음악 문학 낭독극',
+    label: '도서관 · 문학관',
+    meta: '낭독 · 연기 · 라이브 음악',
+    target: '전 연령 (도서별 맞춤)',
+    time: '도서관 기본 60분 / 학교 1·2교시 협의',
+    format: '낭독·배우 + 라이브 반주',
+    asset: '안내 자료 보유',
+    desc: '〈아낌없이 주는 나무〉, 〈소나기〉, 〈별〉 등 사랑받는 문학 한 편을 낭독과 라이브 음악으로 살아 숨 쉬게 만드는 무대입니다.',
+    cats: ['library', 'ras', 'human'],
+    theme: 't-human',
+    img: 'assets/ras-guide-13.webp',
+    photoLabel: '공식 안내 자료'
+  },
+  {
+    id: 'topic-human',
+    title: '주제별 인문학콘서트',
+    label: '도서관 · 학교',
+    meta: '진로 · 역사 · 환경 · 마음',
+    target: '초·중·고 · 일반 시민',
+    time: '도서관 기본 60분 / 학교 초40·중45·고50분',
+    format: '보컬·진행 + 연주자 편성',
+    asset: '영웅을 위하여 안내 자료',
+    desc: '〈영웅을 위하여〉, 〈별을 노래하는 마음으로〉 등 역사·진로·환경·마음 주제를 음악과 이야기로 쉽게 풀어내는 기획 콘서트입니다.',
+    cats: ['library', 'ras', 'human'],
+    theme: 't-human',
+    img: 'assets/ras-guide-10.webp',
+    photoLabel: '공식 안내 자료'
+  },
+  {
+    id: 'literary-museum-custom',
+    title: '문학관 맞춤 · 찾아가는 ○○문학관',
+    label: '문학관 특화 기획',
+    meta: '윤동주 · 기형도 등 인물 맞춤',
+    target: '문학관 · 도서관 · 학교 · 시민',
+    time: '40~90분 (협의)',
+    format: '보컬·낭독·창작음악 + 해설',
+    asset: '실제 공연 사진 추가 예정',
+    desc: '윤동주·기형도 등 해당 문학관의 작가와 작품을 중심으로 맞춤 제작하는 기획 공연입니다. 문학관과 연계한 「찾아가는 ○○문학관」 형태로도 운영합니다.',
+    cats: ['library', 'ras', 'human'],
+    theme: 't-library',
+    photoLabel: '공통 그래픽 썸네일'
+  },
+  {
+    id: 'art-human',
+    title: '미술 인문학콘서트 〈사랑의 색〉',
+    label: '도서관 · 학교 · 미술관',
+    meta: '미술과 음악 · 해설',
+    target: '초·중·고 · 도서관 · 미술관',
+    time: '도서관 기본 60분 / 학교 초40·중45·고50분',
+    format: '해설·보컬 + 클래식·건반',
+    asset: '대표 썸네일 교체 예정',
+    desc: '화가의 삶과 명화 속 색채에서 음악을 발견하고, 그림이 품은 감정을 라이브 선율과 영상으로 함께 감상하는 공연입니다. 도서관·학교 프로그램으로도 인기가 많습니다.',
+    cats: ['library', 'ras', 'human'],
+    theme: 't-human',
+    photoLabel: '공통 그래픽 썸네일'
+  },
+  {
+    id: 'byulhana',
+    title: '창작뮤지컬 〈별하나愛〉',
+    label: '대표 창작작품',
+    meta: '윤동주 · 창작뮤지컬',
+    target: '공연장 · 중·고등학생 · 시민',
+    time: '100분 (학교 버전 협의)',
+    format: '배우·밴드/MR · 전막 영상',
+    asset: '무대 사진 · 전막 영상 보유',
+    desc: '윤동주의 시와 친구들의 삶을 오늘의 청년 준영의 이야기로 잇는 스와뉴 대표 창작뮤지컬입니다. 대학로 나온씨어터 공연 기록이 있습니다.',
+    cats: ['original', 'ras'],
+    theme: 't-original',
+    img: 'assets/stage.webp',
+    photoLabel: '실제 무대 사진'
+  },
+  {
+    id: 'sea-of-moon',
+    title: '창작뮤지컬 〈달의 바다〉',
+    label: '창작뮤지컬',
+    meta: '몰입형 무대예술',
+    target: '문화예술회관 · 일반 관객',
+    time: '협의',
+    format: '배우·사운드 미디어아트',
+    asset: '포스터 · 미디어아트 영상',
+    desc: '사랑을 위해 과거를 택한 사람과 기억을 잃은 사람. 소리와 빛, 영상으로 달빛 아래 바다에 머무르는 몰입형 작품입니다.',
+    cats: ['original'],
+    theme: 't-original',
+    img: 'assets/moon-poster22.webp',
+    photoLabel: '공식 포스터'
+  },
+  {
+    id: 'romantic-wave',
+    title: '문학콘서트 〈낭만의 물결〉',
+    label: '한국문학 기획',
+    meta: '한국문학 · 클래식 앙상블',
+    target: '공연장 · 도서관 · 학교',
+    time: '60분',
+    format: '클래식 앙상블·미디어아트',
+    asset: '과천시민회관 공연 사진',
+    desc: '한국의 시와 소설 속 문장이 클래식 선율과 미디어아트를 만나 낭만의 풍경으로 펼쳐지는 기획 문학콘서트입니다.',
+    cats: ['original', 'library', 'ras'],
+    theme: 't-original',
+    img: 'assets/series-romance.webp',
+    photoLabel: '과천시민회관 대극장'
+  },
+  {
+    id: 'night-sky',
+    title: '〈밤하늘을 읽다, 별이 되는 밤〉',
+    label: '한국문학 기획',
+    meta: '국악크로스오버 · 맵핑',
+    target: '공연장 · 문학관 · 미술관',
+    time: '60분',
+    format: '해금·현악·밴드·맵핑',
+    asset: '실제 공연 사진·영상 보유',
+    desc: '해금과 현악, 밴드의 라이브 음악과 프로젝션 맵핑이 어우러지는 몰입형 문학콘서트입니다.',
+    cats: ['original', 'library', 'ras'],
+    theme: 't-original',
+    img: 'assets/night-stage.webp',
+    photoLabel: '실제 무대 사진'
+  },
+  {
+    id: 'school-violence',
+    title: '뮤지컬 〈아직도, 아직은 시간〉',
+    label: '학교폭력 예방',
+    meta: '관계 회복 · 창작뮤지컬',
+    target: '초·중·고 학생',
+    time: '초 40 · 중 45 · 고 50분 (1교시 기준)',
+    format: '배우·진행·음향·조명 포함',
+    asset: '대표 썸네일 교체 예정',
+    desc: '피해자·방관자·가해자의 시선을 따라 폭력의 상처를 마주하고, 친구를 이해하며 관계를 회복할 시간을 이야기합니다.',
+    cats: ['ras'],
+    theme: 't-youth',
+    photoLabel: '공통 그래픽 썸네일'
+  },
+  {
+    id: 'youth-healing',
+    title: '청춘·생명존중 콘서트',
+    label: '수험생 · 힐링',
+    meta: '빛나는 청춘을 향해 · 마음 읽기',
+    target: '중·고등학생 · 수험생',
+    time: '중 45 · 고 50분 (1·2교시 연속 가능)',
+    format: '보컬·진행 + 라이브 앙상블',
+    asset: '대표 썸네일 교체 예정',
+    desc: '〈빛나는 청춘을 향해!〉와 〈너의 마음을 읽는 시간〉으로 시험과 진로에 지친 학생들에게 따뜻한 위로와 응원을 전합니다.',
+    cats: ['ras'],
+    theme: 't-youth',
+    photoLabel: '공통 그래픽 썸네일'
+  },
+  {
+    id: 'classic-explorer',
+    title: '클래식 탐험대',
+    label: '소네타 클래식',
+    meta: '체험형 음악교육',
+    target: '초·중학교 · 도서관 가족',
+    time: '도서관 기본 60분 / 학교 1·2교시 협의',
+    format: '트리오 · 앙상블',
+    asset: '안내 자료 보유',
+    desc: '음악 속 보물을 찾는 미션형 해설 콘서트. 처음 클래식을 만나는 관객도 즐겁게 참여하며 악기와 선율을 익힙니다.',
+    cats: ['sonetta', 'library', 'ras'],
+    theme: 't-sonetta',
+    img: 'assets/ras-guide-14.webp',
+    photoLabel: '공식 안내 자료'
+  },
+  {
+    id: 'classic-hot100',
+    title: 'CLASSIC HOT100',
+    label: '소네타 클래식',
+    meta: '클래식 명곡 차트 · 퀴즈',
+    target: '학교 · 도서관 · 기업·시민',
+    time: '도서관 기본 60분 / 학교 1·2교시 협의',
+    format: '트리오 · 앙상블',
+    asset: '안내 자료 보유',
+    desc: '300년간 사랑받은 명곡과 광고·영화 속 익숙한 클래식을 순위와 퀴즈로 쉽고 유쾌하게 즐기는 콘서트입니다.',
+    cats: ['sonetta', 'library', 'ras'],
+    theme: 't-sonetta',
+    img: 'assets/ras-guide-15.webp',
+    photoLabel: '공식 안내 자료'
+  },
+  {
+    id: 'classic-film',
+    title: '클래식과 영화음악',
+    label: '소네타 클래식',
+    meta: '실내악 · 오케스트라',
+    target: '기업 · 축제 · 도서관 · 극장',
+    time: '도서관 기본 60분 (일반 60~90분 협의)',
+    format: '트리오 / 앙상블 / 심포니',
+    asset: '트리오·기업공연 사진·영상',
+    desc: '피아노·바이올린·첼로부터 심포니까지, 공간과 예산에 맞춰 영화음악과 클래식 명곡을 품격 있게 들려드립니다.',
+    cats: ['sonetta', 'library'],
+    theme: 't-sonetta',
+    img: 'assets/sonetta-trio-studio.jpg',
+    photoLabel: '소네타 트리오'
+  }
+];
+
+const BANNERS = {
+  all: {
+    title: '전체 프로그램 (15종 · 단일 목록)',
+    body: '중복 없이 한곳에 모아 두었습니다. 위 탭에서 도서관·학교 RAS·창작·소네타 등 기관에 맞는 프로그램만 바로 추려 보세요.',
+    note: '※ 사진이 아직 없는 프로그램은 같은 비율의 공통 그래픽 카드로 통일해 두어 시선이 흔들리지 않습니다.'
+  },
+  library: {
+    title: '도서관·문학관 담당자님께',
+    body: '독서의 달, 선정 도서 연계, 윤동주·기형도 등 문학관 맞춤 공연과 「찾아가는 ○○문학관」 기획까지 한눈에 모았습니다. 도서관 공연은 기본 60분 기준이며, 작가와의 만남(북토크)만 60~120분으로 운영합니다.',
+    note: '같은 공연이라도 도서관·문학관 환경(열람실·시청각실·로비·야외)과 대상 연령에 맞춰 소규모·참여형으로 편성합니다.'
+  },
+  ras: {
+    title: '학교로 찾아가는 RAS 인문예술공연',
+    body: '학교급별 수업 시간에 맞춰 초등 40분 · 중등 45분 · 고등 50분(1교시 또는 2교시 연속)으로 운영합니다. 전문 음향·무대조명 장비 올인원으로 서울·경기 및 전국 어디든 찾아갑니다.',
+    note: '평택·용인·성남·안양과천 등 전국 교육청·교육지원청·도서관·학교 연계, 10년간 1,500회 이상 공연 경험.'
+  },
+  original: {
+    title: '창작 레퍼토리 · SWANU ORIGINALS',
+    body: '문화예술회관·공연장·문화재단 기획 및 초청공연, 공동기획을 위한 스와뉴 대표 창작뮤지컬과 한국문학 기획시리즈입니다.',
+    note: ''
+  },
+  human: {
+    title: '찾아가는 인문예술공연',
+    body: '책·미술·역사·진로·환경·마음의 이야기를 라이브 음악과 낭독으로 풀어내는 기획 프로그램입니다.',
+    note: ''
+  },
+  sonetta: {
+    title: '소네타 클래식 · SONETTA CLASSIC',
+    body: '트리오·앙상블·심포니 편성으로 학교·기업·도서관·축제·야외무대에 맞춘 클래식·영화음악 라이브 무대를 선보입니다.',
+    note: ''
+  }
+};
+
+let currentCat = 'all';
+
+function go(viewId) {
+  document.querySelectorAll('section.view').forEach(s => s.classList.remove('active'));
+  document.getElementById('view-' + viewId).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.nav === viewId);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openPrograms(cat) {
+  currentCat = cat;
+  go('programs');
+  setFilter(cat);
+}
+
+function setFilter(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.cat === cat);
+  });
+  const b = BANNERS[cat] || BANNERS.all;
+  document.getElementById('context-banner').innerHTML = `
+    <div>
+      <h3>${b.title}</h3>
+      <p>${b.body}</p>
+      ${b.note ? `<div class="context-note">${b.note}</div>` : ''}
+    </div>
+    <button class="btn btn-primary" style="flex-shrink:0;" onclick="goToBooking('${cat === 'library' ? '도서관·문학관' : cat === 'ras' ? '학교·교육기관 (RAS)' : cat === 'original' ? '공연장·문화재단' : '기업·축제·기관'}')">이 분야 문의</button>
+  `;
+  const list = cat === 'all' ? PROGRAMS : PROGRAMS.filter(p => p.cats.includes(cat));
+  const grid = document.getElementById('program-grid');
+  grid.innerHTML = list.map(p => `
+    <article class="p-card" onclick="openDetail('${p.id}')">
+      <div class="p-thumb ${p.theme}" style="${p.img ? `position:relative;overflow:hidden;` : ''}">
+        ${p.img ? `<img src="${p.img}" alt="${p.title}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,26,0.35) 0%,rgba(10,15,26,0.12) 45%,rgba(10,15,26,0.82) 100%);"></div>` : ''}
+        <div class="p-thumb-inner" style="position:relative;z-index:2;">
+          <span class="p-badge">${p.label}</span>
+          <span class="p-badge">${p.photoLabel}</span>
+        </div>
+        <div class="p-thumb-title" style="position:relative;z-index:2;">${p.title}</div>
+      </div>
+      <div class="p-body">
+        <div class="p-meta">${p.meta}</div>
+        <h3>${p.title}</h3>
+        <p class="p-desc">${p.desc}</p>
+        <div class="p-foot">
+          <span class="time">${p.time}</span>
+          <span>상세 보기 →</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openDetail(id) {
+  const p = PROGRAMS.find(x => x.id === id);
+  if (!p) return;
+  const thumb = document.getElementById('modal-thumb');
+  thumb.className = 'p-thumb ' + p.theme;
+  thumb.style.cssText = p.img ? 'border-radius:0;position:relative;overflow:hidden;' : 'border-radius:0;';
+  thumb.innerHTML = `
+    ${p.img ? `<img src="${p.img}" alt="${p.title}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,26,0.35) 0%,rgba(10,15,26,0.12) 45%,rgba(10,15,26,0.82) 100%);"></div>` : ''}
+    <div class="p-thumb-inner" style="position:relative;z-index:2;">
+      <span class="p-badge">${p.label}</span>
+      <span class="p-badge">${p.photoLabel}</span>
+    </div>
+    <div class="p-thumb-title" style="position:relative;z-index:2;">${p.title}</div>
+  `;
+  document.getElementById('modal-meta').textContent = p.meta;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-target').textContent = p.target;
+  document.getElementById('modal-time').textContent = p.time;
+  document.getElementById('modal-format').textContent = p.format;
+  document.getElementById('modal-asset').textContent = p.asset;
+  document.getElementById('modal-book-btn').onclick = () => {
+    closeModal();
+    goToBooking(p.cats.includes('library') && currentCat === 'library' ? '도서관·문학관' : (p.cats.includes('ras') ? '학교·교육기관 (RAS)' : '공연장·문화재단'), p.title);
+  };
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+}
+
+function goToBooking(orgType, programTitle) {
+  go('booking');
+  if (orgType) document.getElementById('f-org-type').value = orgType;
+  if (programTitle) document.getElementById('f-program').value = programTitle;
+}
+
+function buildSummary() {
+  const lines = [
+    '[SWANU 공연 맞춤 견적 요청]',
+    `- 기관 유형: ${document.getElementById('f-org-type').value}`,
+    `- 희망 프로그램: ${document.getElementById('f-program').value}`,
+    `- 학교·기관명: ${document.getElementById('f-org').value || '(미입력)'}`,
+    `- 희망 일정: ${document.getElementById('f-date').value || '(협의)'}`,
+    `- 지역·장소: ${document.getElementById('f-place').value || '(미입력)'}`,
+    `- 대상·관객 수: ${document.getElementById('f-count').value || '(미입력)'}`,
+    `- 기타 요청: ${document.getElementById('f-note').value || '없음'}`
+  ];
+  document.getElementById('summary-text').textContent = lines.join('\n');
+  document.getElementById('summary-box').classList.add('show');
+}
+
+// Init dropdown & default view
+(function init() {
+  const sel = document.getElementById('f-program');
+  sel.innerHTML = `<option value="상담 후 추천">상담 후 추천</option>` + PROGRAMS.map(p => `<option value="${p.title}">${p.title}</option>`).join('');
+  setFilter('all');
+})();
+</script>
+</body>
+</html>
